@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Kemetia – 50 Advanced Prompts</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Cinzel:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --gold:#D4A017;--gold-light:#F0C040;--gold-dim:#8B6914;
+  --black:#0A0800;--card-bg:rgba(15,10,0,0.6);--deep:#060400;
+  --text:#EDE0C0;--muted:#9A8860;--border:rgba(212,160,23,0.22);
+  --s:#2a5298;--i:#7b3fa0;--v:#1a6b3a;--vo:#8b2020;--c:#3a5c1a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* BG */
+body::before{content:'';position:fixed;inset:0;z-index:0;
+  background-image:linear-gradient(to bottom,rgba(10,8,0,0.94),rgba(6,4,0,0.98)),
+  url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D4A017' fill-opacity='0.05'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;}
+body::after{content:'';position:fixed;top:0;left:0;right:0;height:2px;z-index:100;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px 80px;}
+
+/* HEADER */
+header{text-align:center;padding:52px 0 36px;}
+.logo-row{display:inline-flex;align-items:center;gap:16px;margin-bottom:12px;}
+.hdr-icon{width:52px;height:52px;filter:drop-shadow(0 0 16px var(--gold));animation:pulse 3s ease-in-out infinite;}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 12px var(--gold));}50%{filter:drop-shadow(0 0 28px var(--gold-light));}}
+h1.site-title{font-family:'Cinzel',serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:700;letter-spacing:.1em;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dim));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sub{font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-top:4px;font-family:'Montserrat',sans-serif;}
+.divider{width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0;}
+
+/* STATS BAR */
+.stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;padding:20px 0 32px;font-family:'Montserrat',sans-serif;}
+.stat{text-align:center;}
+.stat-num{font-size:1.8rem;font-weight:900;color:var(--gold-light);line-height:1;}
+.stat-lbl{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+
+/* CATEGORY TABS */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px;}
+.tab{padding:8px 18px;border-radius:50px;border:1px solid var(--border);background:transparent;
+  color:var(--muted);font-family:'Cairo',sans-serif;font-size:.78rem;font-weight:600;
+  cursor:pointer;transition:all .3s;letter-spacing:.04em;}
+.tab:hover,.tab.active{color:var(--black);background:var(--gold);border-color:var(--gold);
+  box-shadow:0 4px 20px rgba(212,160,23,.35);}
+.tab[data-cat="all"].active{background:linear-gradient(135deg,var(--gold-light),var(--gold));}
+
+/* CATEGORY LABELS */
+.cat-section{margin-bottom:48px;animation:fadeUp .5s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.cat-header{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;
+  border-bottom:1px solid var(--border);}
+.cat-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.cat-title{font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold-light);letter-spacing:.08em;}
+.cat-count{font-size:.7rem;font-family:'Montserrat',sans-serif;letter-spacing:.15em;
+  color:var(--muted);border:1px solid var(--border);padding:3px 10px;border-radius:20px;}
+
+/* PROMPT CARD */
+.prompt-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;
+  margin-bottom:16px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  overflow:hidden;transition:border-color .3s,box-shadow .3s;}
+.prompt-card:hover{border-color:rgba(212,160,23,.45);box-shadow:0 8px 36px rgba(0,0,0,.4),0 0 20px rgba(212,160,23,.08);}
+
+.card-top{display:flex;align-items:flex-start;gap:14px;padding:18px 20px 14px;}
+.prompt-num{font-family:'Cinzel',serif;font-size:.9rem;color:var(--gold-dim);
+  min-width:32px;font-weight:700;padding-top:2px;}
+.card-body{flex:1;min-width:0;}
+.prompt-title{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.5;}
+
+/* English Prompt Box */
+.eng-box{background:rgba(0,0,0,.45);border:1px solid rgba(212,160,23,.15);border-radius:10px;
+  padding:12px 14px;margin:10px 0;position:relative;font-family:'Montserrat',sans-serif;
+  font-size:.78rem;line-height:1.7;color:#c8b87a;direction:ltr;text-align:left;}
+.copy-btn{position:absolute;top:8px;right:8px;background:rgba(212,160,23,.12);
+  border:1px solid rgba(212,160,23,.3);border-radius:6px;padding:4px 10px;
+  font-size:.65rem;font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gold);cursor:pointer;transition:all .25s;}
+.copy-btn:hover{background:var(--gold);color:var(--black);}
+.copy-btn.copied{background:#2a7a2a;border-color:#2a7a2a;color:#fff;}
+
+/* Arabic explanation */
+.ar-box{background:rgba(212,160,23,.04);border-right:3px solid var(--gold-dim);
+  padding:10px 14px;margin:0 0 4px;font-size:.82rem;line-height:1.75;color:var(--muted);
+  border-radius:0 6px 6px 0;}
+
+/* tool badge */
+.tool-badge{display:inline-block;font-size:.6rem;font-family:'Montserrat',sans-serif;
+  font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;
+  border-radius:20px;border:1px solid;margin-bottom:8px;}
+
+/* HIDDEN */
+.hidden{display:none!important;}
+
+/* SEARCH */
+.search-wrap{max-width:480px;margin:0 auto 32px;position:relative;}
+.search-wrap input{width:100%;padding:12px 18px 12px 46px;background:rgba(212,160,23,.06);
+  border:1px solid var(--border);border-radius:50px;color:var(--text);
+  font-family:'Cairo',sans-serif;font-size:.85rem;outline:none;
+  backdrop-filter:blur(12px);transition:all .3s;direction:rtl;}
+.search-wrap input::placeholder{color:var(--muted);}
+.search-wrap input:focus{border-color:var(--gold);background:rgba(212,160,23,.1);
+  box-shadow:0 0 0 3px rgba(212,160,23,.1);}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  color:var(--gold-dim);pointer-events:none;}
+
+/* footer */
+footer{text-align:center;padding:28px 0 0;color:var(--muted);font-size:.7rem;
+  letter-spacing:.2em;text-transform:uppercase;border-top:1px solid var(--border);margin-top:52px;
+  font-family:'Montserrat',sans-serif;}
+footer span{color:var(--gold-dim);}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--deep);}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:3px;}
+
+@media(max-width:600px){
+  .wrap{padding:0 14px 60px;}
+  .card-top{flex-direction:column;gap:8px;}
+  .stats{gap:20px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<header>
+  <div class="logo-row">
+    <svg class="hdr-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="40,8 72,68 8,68" fill="none" stroke="#D4A017" stroke-width="2"/>
+      <ellipse cx="40" cy="40" rx="7" ry="4.5" fill="none" stroke="#F0C040" stroke-width="1.5"/>
+      <circle cx="40" cy="40" r="2.2" fill="#F0C040"/>
+      <line x1="30" y1="40" x2="33" y2="40" stroke="#D4A017" stroke-width="1.2"/>
+      <line x1="50" y1="40" x2="47" y2="40" stroke="#D4A017" stroke-width="1.2"/>
+      <line x1="8" y1="68" x2="72" y2="68" stroke="#D4A017" stroke-width="1.5" stroke-opacity=".6"/>
+    </svg>
+    <h1 class="site-title">AI Kemetia</h1>
+  </div>
+  <p class="sub">50 Advanced Prompts · دليل الهندسة اللغوية</p>
+  <div class="divider"></div>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">برومبت احترافي</div></div>
+  <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">فئة متخصصة</div></div>
+  <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">إمكانيات إبداعية</div></div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <input type="text" id="searchBox" placeholder="ابحث عن برومبت…"/>
+  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" data-cat="all">الكل ✦</button>
+  <button class="tab" data-cat="script">✍️ السيناريو</button>
+  <button class="tab" data-cat="image">🖼️ توليد الصور</button>
+  <button class="tab" data-cat="video">🎬 نص لفيديو</button>
+  <button class="tab" data-cat="voice">🎙️ التعليق الصوتي</button>
+  <button class="tab" data-cat="creative">💡 أفكار إبداعية</button>
+</div>
+
+<!-- ═══════════════════ SECTION 1: SCRIPTING ═══════════════════ -->
+<div class="cat-section" data-section="script">
+  <div class="cat-header">
+    <div class="cat-dot" style="background:#6aa3f5;box-shadow:0 0 8px #6aa3f5;"></div>
+    <span class="cat-title">فئة كتابة السيناريو — Scripting</span>
+    <span class="cat-count">10 Prompts</span>
+  </div>
+  <div id="script-cards"></div>
+</div>
+
+<!-- ═══════════════════ SECTION 2: IMAGE GENERATION ═══════════════════ -->
+<div class="cat-section" data-section="image">
+  <div class="cat-header">
+    <div class="cat-dot" style="background:#c47ee0;box-shadow:0 0 8px #c47ee0;"></div>
+    <span class="cat-title">فئة توليد الصور — Image Generation</span>
+    <span class="cat-count">10 Prompts</span>
+  </div>
+  <div id="image-cards"></div>
+</div>
+
+<!-- ═══════════════════ SECTION 3: TEXT-TO-VIDEO ═══════════════════ -->
+<div class="cat-section" data-section="video">
+  <div class="cat-header">
+    <div class="cat-dot" style="background:#4ec98a;box-shadow:0 0 8px #4ec98a;"></div>
+    <span class="cat-title">فئة تحويل النص لفيديو — Text-to-Video</span>
+    <span class="cat-count">10 Prompts</span>
+  </div>
+  <div id="video-cards"></div>
+</div>
+
+<!-- ═══════════════════ SECTION 4: VOICEOVER ═══════════════════ -->
+<div class="cat-section" data-section="voice">
+  <div class="cat-header">
+    <div class="cat-dot" style="background:#e07070;box-shadow:0 0 8px #e07070;"></div>
+    <span class="cat-title">فئة التعليق الصوتي — Voiceover</span>
+    <span class="cat-count">10 Prompts</span>
+  </div>
+  <div id="voice-cards"></div>
+</div>
+
+<!-- ═══════════════════ SECTION 5: CREATIVE IDEAS ═══════════════════ -->
+<div class="cat-section" data-section="creative">
+  <div class="cat-header">
+    <div class="cat-dot" style="background:#d4a017;box-shadow:0 0 8px #d4a017;"></div>
+    <span class="cat-title">فئة الأفكار الإبداعية — Creative Ideas</span>
+    <span class="cat-count">10 Prompts</span>
+  </div>
+  <div id="creative-cards"></div>
+</div>
+
+<footer><p>© 2025 <span>AI Kemetia</span> · 50 Advanced Prompts for AI Video Creation</p></footer>
+</div>
+
+<script>
+const DATA = {
+  script: [
+    {
+      num:1, title:"سيناريو يوتيوب – مقدمة جذابة",
+      badge:"YouTube Script", badgeColor:"#6aa3f5",
+      eng:`Act as a professional YouTube scriptwriter with expertise in viral content. Write a compelling 8-minute YouTube video script about [TOPIC]. Structure it as follows:
+- Hook (0–30s): Start with a shocking statistic or controversial question that creates immediate curiosity.
+- Problem Setup (30s–2min): Describe the viewer's pain point with vivid, relatable storytelling.
+- Value Delivery (2–6min): Present 5 actionable insights, each with a real-world example.
+- CTA (6–8min): End with a strong call-to-action that prompts comments and subscription.
+Tone: Energetic, authoritative, conversational. Use pattern interrupts every 90 seconds.`,
+      ar:"استخدمه لكتابة سكريبت يوتيوب كامل. ضع موضوعك مكان [TOPIC]. يُخرج النص بخطاطيف قوية وتسلسل منطقي يُبقي المشاهد حتى النهاية."
+    },
+    {
+      num:2, title:"سكريبت تيك توك – 60 ثانية فيرال",
+      badge:"TikTok Script", badgeColor:"#6aa3f5",
+      eng:`You are a viral TikTok content strategist. Write a 60-second TikTok script for [NICHE/PRODUCT] that follows the AIDA framework. Requirements:
+- First 3 seconds: Pattern-interrupt opening line that stops the scroll (no greetings).
+- Use second-person POV ("You've been doing X wrong...").
+- Include 1 controversial or counterintuitive claim.
+- Add 3 text-overlay cue markers [TEXT: ...] at key moments.
+- End with a cliffhanger or a question that drives comments.
+Output format: Spoken words + stage directions in brackets.`,
+      ar:"مثالي لتيك توك وريلز. أدخل مجالك أو منتجك. يُنتج سكريبت بصري مع إشارات للنصوص المرئية وتعليمات التصوير."
+    },
+    {
+      num:3, title:"إعلان فيسبوك – نموذج PAS",
+      badge:"Facebook Ad", badgeColor:"#6aa3f5",
+      eng:`Write a high-converting Facebook video ad script (90 seconds) for [PRODUCT/SERVICE] using the PAS copywriting formula (Problem → Agitate → Solution). Target audience: [DEMOGRAPHIC]. Include:
+- A relatable problem scenario shown visually in the first 5 seconds.
+- Emotional agitation that makes the pain feel urgent.
+- Product reveal with 3 specific benefits (not features).
+- Social proof line: "Over [X] people already..."
+- Urgency close: limited-time offer or scarcity element.
+Script format: [VISUAL] + [VOICEOVER] + [TEXT OVERLAY] for each scene.`,
+      ar:"لإعلانات فيسبوك المدفوعة. عوّض [PRODUCT] و[DEMOGRAPHIC]. يُنتج سكريبت بصري كامل بثلاثة محاور لكل مشهد."
+    },
+    {
+      num:4, title:"سيناريو قصة قصيرة – Storytelling",
+      badge:"Brand Story", badgeColor:"#6aa3f5",
+      eng:`Act as a brand storytelling director. Write a 3-minute narrative video script for [BRAND NAME] that tells an origin story. Use the Hero's Journey framework compressed into 4 acts:
+1. Ordinary World: Relatable struggle before the brand existed.
+2. The Call: Founding moment — what problem demanded a solution?
+3. Transformation: How the brand changed the customer's life.
+4. New World: Current state + invitation for the viewer to join.
+Style: Cinematic, emotionally resonant, minimal corporate language. Include [B-ROLL SUGGESTIONS] for each act.`,
+      ar:"لبناء هوية العلامة التجارية بقصة سينمائية. يُنتج سيناريو دراميًا مع اقتراحات لقطات B-Roll."
+    },
+    {
+      num:5, title:"مقدمة بودكاست – أول 2 دقيقة",
+      badge:"Podcast Intro", badgeColor:"#6aa3f5",
+      eng:`Write a compelling 2-minute podcast intro script for an episode about [TOPIC]. The intro must:
+- Open with a provocative rhetorical question or bold statement.
+- Establish why this topic matters RIGHT NOW (create urgency).
+- Tease 3 specific revelations the listener will gain.
+- Briefly introduce the host's credibility in one natural sentence.
+- Use a conversational, intelligent tone — NOT overly enthusiastic.
+- End with a seamless transition phrase into the main content.
+Avoid clichés like "Welcome back" or "Today we're going to talk about."`,
+      ar:"لمقدمات البودكاست والفيديوهات الطويلة. يتجنب الكليشيهات ويبني توقعًا قويًا للمحتوى."
+    },
+    {
+      num:6, title:"سكريبت تعليمي – شرح مفهوم معقد",
+      badge:"Educational", badgeColor:"#6aa3f5",
+      eng:`You are an expert educator and science communicator. Explain [COMPLEX CONCEPT] in a 5-minute YouTube video script for a general audience with zero prior knowledge. Use the ELI5-to-Expert arc:
+- Start with the simplest analogy possible (30 seconds).
+- Layer complexity gradually across 3 explanation tiers.
+- Use exactly 2 real-world examples from everyday life.
+- At the 3-minute mark, add a surprising twist or misconception reveal.
+- Close with "the big picture" — why this concept matters to them personally.
+Vocabulary: No jargon without immediate definition. Reading level: Grade 10.`,
+      ar:"لمقاطع التعليم والشرح. أدخل المفهوم المعقد وسيبسّطه بتدرج ذكي مع أمثلة من الحياة اليومية."
+    },
+    {
+      num:7, title:"إعلان قصير – 15 ثانية للإنستغرام",
+      badge:"Instagram Reel Ad", badgeColor:"#6aa3f5",
+      eng:`Write a 15-second Instagram Reel ad script for [PRODUCT]. Optimized for sound-off viewing (captions-first). Structure:
+- Frame 1 (0–3s): Bold visual hook — no words needed, the image tells the story.
+- Frame 2 (3–8s): One-line problem statement [TEXT OVERLAY].
+- Frame 3 (8–13s): Product in action with benefit headline [TEXT OVERLAY].
+- Frame 4 (13–15s): CTA button + offer [TEXT OVERLAY].
+Include: Suggested background music mood, color palette for each frame, and text font style recommendation.`,
+      ar:"لإعلانات الإنستغرام القصيرة. يُنتج تصميم بصري كامل مع اقتراحات موسيقى وألوان ونوع الخط."
+    },
+    {
+      num:8, title:"سيناريو مراجعة منتج – Honest Review",
+      badge:"Product Review", badgeColor:"#6aa3f5",
+      eng:`Write an authentic, high-trust product review video script (6 minutes) for [PRODUCT NAME]. Follow this credibility-building structure:
+1. Unboxing moment with genuine first reaction (no fake enthusiasm).
+2. Background: Who is this product for? Set honest expectations.
+3. Testing segment: 3 specific use-case tests with real metrics/observations.
+4. Pros list (3 items) + Cons list (2 items) — honesty builds trust.
+5. Comparison: How does it stack against [COMPETITOR]?
+6. Final verdict with a 1–10 score breakdown by category.
+Tone: Knowledgeable friend, not salesperson. Use "I" statements throughout.`,
+      ar:"لمراجعات المنتجات الموثوقة. يبني مصداقية المؤثر بهيكل تحليلي نزيه يزيد التفاعل."
+    },
+    {
+      num:9, title:"سكريبت دعوة للعمل – Sales Closer",
+      badge:"Sales Script", badgeColor:"#6aa3f5",
+      eng:`Act as a direct-response copywriter. Write the final 2-minute sales close script for a webinar or video sales letter about [OFFER]. Include all psychological triggers:
+- Value stack recap (remind them what they're getting).
+- Price anchoring: "This would normally cost [HIGH PRICE], but today..."
+- Risk reversal: Ironclad guarantee statement.
+- Scarcity element: "Only [X] spots / ends [DATE]."
+- Future pacing: Paint the picture of life after the purchase.
+- Final CTA: Clear, single action. No alternatives.
+Tone: Calm, confident, trustworthy — not pushy or aggressive.`,
+      ar:"للبيع المباشر وإغلاق العروض. يحتوي على جميع المحفزات النفسية للشراء بأسلوب موثوق."
+    },
+    {
+      num:10, title:"سيناريو موشن غرافيك – 90 ثانية",
+      badge:"Motion Graphic", badgeColor:"#6aa3f5",
+      eng:`Write a 90-second motion graphics explainer video script for [COMPANY/SERVICE]. Optimized for visual animation. Requirements:
+- Scene 1 (0–15s): Problem visualization — abstract shapes representing chaos/problem.
+- Scene 2 (15–45s): Solution introduction with 3 animated feature callouts.
+- Scene 3 (45–75s): Customer journey — before/after transformation arc.
+- Scene 4 (75–90s): Logo reveal + tagline + CTA.
+Format: [NARRATOR TEXT] + [ON-SCREEN TEXT] + [ANIMATION DIRECTION] for every scene.
+Style: Modern, clean, corporate but human. Avoid technical jargon.`,
+      ar:"لفيديوهات الموشن غرافيك. يُنتج سكريبتًا ثلاثي المحاور لكل مشهد: صوت + نص + توجيهات رسوم."
+    }
+  ],
+
+  image: [
+    {
+      num:11, title:"صورة إعلانية – منتج فاخر",
+      badge:"Product Ad Visual", badgeColor:"#c47ee0",
+      eng:`Cinematic product advertisement photograph: [PRODUCT NAME] placed on a [SURFACE MATERIAL] surface. Lighting: dramatic single-source golden hour light casting long shadows. Background: dark, textured, desaturated to make product colors pop. Camera: 85mm f/1.4 lens, ultra-shallow depth of field. Mood: luxury, aspirational, editorial. Color palette: deep blacks, warm golds, accent of [BRAND COLOR]. Post-processing style: high-end magazine grade, subtle film grain, rich shadows. No people, no text. --ar 16:9 --style raw --q 2`,
+      ar:"لتصوير المنتجات الإعلانية الفاخرة. بدّل [PRODUCT] و[BRAND COLOR]. مثالي لإعلانات الإنستغرام والمواقع."
+    },
+    {
+      num:12, title:"شخصية إعلانية – Hero Shot",
+      badge:"Hero Character", badgeColor:"#c47ee0",
+      eng:`Hyper-realistic advertising hero shot: A confident [GENDER], age [25–35], [ETHNICITY], wearing [OUTFIT DESCRIPTION]. Expression: determined yet approachable, slight authentic smile. Environment: [SETTING — urban rooftop / minimalist office / outdoor nature]. Lighting: professional 3-point lighting setup, key light from left, soft fill, subtle rim light creating separation. Camera angle: slightly low angle (power pose), medium close-up. Brand feel: premium, modern, trustworthy. Focal length: 50mm. Background: intentionally blurred with bokeh.`,
+      ar:"لصور الشخصيات في الإعلانات. خصّص الجنس والعمر والبيئة والملابس لتناسب علامتك التجارية."
+    },
+    {
+      num:13, title:"خلفية سينمائية – مشهد درامي",
+      badge:"Cinematic BG", badgeColor:"#c47ee0",
+      eng:`Epic cinematic establishing shot background: [LOCATION — desert dunes / neon-lit city / misty mountain range] at [TIME OF DAY — golden hour / blue hour / midnight]. Atmospheric conditions: [FOG / RAIN / HEAT HAZE / LIGHT RAYS]. Color grade: Hollywood blockbuster LUT — teal shadows, warm highlights. Aspect ratio: 2.39:1 anamorphic widescreen. Sharpness: pin-sharp foreground, gradual softening toward horizon. Mood: [EPIC / MYSTERIOUS / HOPEFUL / MELANCHOLIC]. No people, no text overlays. Ultra high resolution, 8K detail.`,
+      ar:"لخلفيات الفيديوهات والإعلانات السينمائية. اختر الموقع والتوقيت والمزاج للحصول على خلفية احترافية."
+    },
+    {
+      num:14, title:"تصميم ثامبنيل – يوتيوب",
+      badge:"YouTube Thumbnail", badgeColor:"#c47ee0",
+      eng:`YouTube thumbnail design concept: Split composition — left 60%: expressive human face showing [SHOCK / CURIOSITY / JOY], mouth slightly open, eyes wide, direct camera contact. Right 40%: bold [COLOR] background with large contrasting text space (text will be added separately). Lighting: dramatic high-contrast studio setup. Face emotion must read clearly at 120px thumbnail size. Color psychology: [RED for urgency / BLUE for trust / YELLOW for energy]. No background clutter. Edge-to-edge composition, tight crop.`,
+      ar:"لثمبنيلات اليوتيوب الجذابة. حدد المشاعر والألوان. الصورة مُصممة تحديدًا لتكون فعالة بالحجم الصغير."
+    },
+    {
+      num:15, title:"صورة مفهومية – Abstract Brand",
+      badge:"Abstract Brand Visual", badgeColor:"#c47ee0",
+      eng:`Abstract conceptual brand visualization for a [INDUSTRY TYPE] company. Visual metaphor representing [CORE BRAND VALUE — growth / trust / innovation / freedom]. Technique: [DOUBLE EXPOSURE / GEOMETRIC ABSTRACTION / FLUID DYNAMICS / LIGHT PAINTING]. Color palette: strictly [2–3 COLORS from brand guidelines]. Mood: sophisticated, thought-provoking, premium. Composition: rule of thirds, strong diagonal flow. The image must feel intentional and unique — not generic stock photography. Suitable for billboard, web hero banner, and print.`,
+      ar:"للتصوير المفاهيمي للعلامات التجارية. استبدل النوع والقيمة الجوهرية. مناسب للمواد التسويقية الكبيرة."
+    },
+    {
+      num:16, title:"صورة طعام – Food Photography",
+      badge:"Food Ad", badgeColor:"#c47ee0",
+      eng:`Professional food advertising photograph: [DISH NAME] styled for a premium restaurant menu or delivery app. Overhead flat-lay composition with intentional imperfection (natural, not staged-looking). Hero lighting: soft diffused north-facing window light. Supporting props: [RELEVANT ITEMS — rustic wood board / marble surface / linen napkin]. Steam effect: subtle CGI-style wisps rising from hot elements. Color grading: warm, appetizing — golden yellows, rich browns, vibrant accent colors. Depth: background elements at 30% opacity. Macro detail on key ingredient. Mouth-watering factor: maximum.`,
+      ar:"لتصوير الطعام والمطاعم. خصص اسم الطبق والخلفية والإكسسوارات للحصول على صورة تسويقية احترافية."
+    },
+    {
+      num:17, title:"لقطة معمارية – عقارات",
+      badge:"Real Estate", badgeColor:"#c47ee0",
+      eng:`Architectural real estate photography: [PROPERTY TYPE — luxury villa / modern apartment / commercial space] exterior/interior shot. Time: golden hour, warm ambient light streaming through [FEATURE — floor-to-ceiling windows / open terrace]. Sky replacement: dramatic clouds with soft pink-orange gradients. HDR balance: perfectly exposed for both interior and exterior simultaneously. Lens: 24mm wide angle, vertical lines corrected. Staging: minimal furniture, aspirational lifestyle objects only. Emotional trigger: viewer should immediately imagine living there. No people, no cars in frame.`,
+      ar:"لتسويق العقارات. حدد نوع العقار والميزة المعمارية البارزة للحصول على صورة تسويقية جذابة."
+    },
+    {
+      num:18, title:"إنفوغرافيك بصري – Data Visualization",
+      badge:"Infographic Visual", badgeColor:"#c47ee0",
+      eng:`Design a visually striking infographic concept image representing [DATA TOPIC / STATISTIC]. Style: editorial data visualization meets fine art. Use [ICONS / CHARTS / FLOWING LINES / NETWORK NODES] to represent the data visually without showing actual numbers (numbers will be added in post). Color system: one dominant color with 2 accent colors maximum. Typography direction: bold sans-serif for headlines, light weight for body (no actual readable text, placeholder style). Layout: strong visual hierarchy, Z-pattern reading flow. Background: clean white or deep dark for maximum contrast.`,
+      ar:"لتصميم الإنفوغرافيك البصري. حدد الموضوع والبيانات وسيُنتج مفهوم تصميمي جاهزًا للتنفيذ."
+    },
+    {
+      num:19, title:"بورتريه إعلاني – Lifestyle",
+      badge:"Lifestyle Portrait", badgeColor:"#c47ee0",
+      eng:`Lifestyle advertising portrait: [PERSON DESCRIPTION] engaged in [AUTHENTIC ACTIVITY — reading / cooking / working / exercising] in a [ENVIRONMENT]. Mood: genuine, unposed, candid-feeling despite being a professional shoot. Lighting: environmental light source only (window, lamp, sunlight) — no visible artificial lighting. Expression: micro-expression of contentment, focus, or joy — not looking at camera. Post-processing: film emulation (Kodak Portra 400 look), slight overexposure, lifted shadows, muted highlights. The [PRODUCT] should be present but not the center — it belongs naturally in the scene.`,
+      ar:"لصور الأسلوب الحياتي. يُنتج صورة تبدو طبيعية وغير مصطنعة مع وجود المنتج بشكل عضوي في المشهد."
+    },
+    {
+      num:20, title:"تأثير بصري – Composite Scene",
+      badge:"VFX Composite", badgeColor:"#c47ee0",
+      eng:`Photorealistic VFX composite scene: A [PERSON/OBJECT] interacting with [IMPOSSIBLE/SURREAL ELEMENT — giant floating object / miniaturized world / portal to another dimension / glowing particle effects]. Scale reference maintained for believability. Lighting consistency: all elements share identical light source direction and color temperature. Shadow interaction: realistic contact shadows between composited elements. Edge quality: no visible masking artifacts, sub-pixel accuracy. Atmosphere: matching haze/depth of field across all layers. Style reference: [MOVIE/AD REFERENCE for tone]. Resolution: print-quality, 8K source.`,
+      ar:"للمشاهد البصرية المركبة والتأثيرات الخاصة. مثالي لإعلانات تريد مشهدًا مستحيلًا يبدو واقعيًا تمامًا."
+    }
+  ],
+
+  video: [
+    {
+      num:21, title:"فيديو منتج – لحظة الكشف",
+      badge:"Product Reveal", badgeColor:"#4ec98a",
+      eng:`Text-to-video prompt for a luxury product reveal sequence: Camera starts at extreme close-up macro of [PRODUCT TEXTURE/MATERIAL], slowly pulling back in a smooth dolly-out motion over 4 seconds. As the camera retreats, soft particles of light (dust motes) float through a single shaft of warm golden light. At 3 seconds, the full product silhouette emerges from darkness. At 4 seconds, a gentle rotation of the product (15 degrees left to right). Background: pure black void. Lighting transition: from intimate micro-detail warmth to heroic three-point studio reveal. No text, no voiceover. Sound design: subtle whoosh + resonant tone.`,
+      ar:"لمقاطع كشف المنتجات الفاخرة. يصف الكاميرا والإضاءة والحركة بدقة سينمائية لأدوات مثل Runway أو Sora."
+    },
+    {
+      num:22, title:"مشهد انتقالي – Morphing Transition",
+      badge:"Transition Scene", badgeColor:"#4ec98a",
+      eng:`Text-to-video prompt for a seamless morphing transition sequence (3 seconds): Subject A — [OBJECT/PERSON 1] — smoothly transforms into Subject B — [OBJECT/PERSON 2] — through a fluid liquid-metal morphing effect. The transition follows a linear path from left to right across the frame. Color: Subject A's dominant hue gradually shifts to Subject B's color during mid-transition. Lighting remains constant throughout. Camera: static, locked off, medium shot. The morph should feel magical yet grounded. Use for [BEFORE/AFTER STORY / BRAND EVOLUTION / PRODUCT UPGRADE narrative].`,
+      ar:"لمقاطع الانتقال بين المشاهد. يُستخدم لقصص قبل وبعد أو تطور العلامة التجارية بتأثير بصري مذهل."
+    },
+    {
+      num:23, title:"لوبي فيديو – خلفية متحركة",
+      badge:"Looping BG Video", badgeColor:"#4ec98a",
+      eng:`Text-to-video prompt for a seamlessly looping background video (8 seconds, perfect loop): [SCENE — abstract flowing geometry / slow-motion ocean waves / bokeh particle field / aerial city timelapse]. Movement: ultra-slow, hypnotic, barely perceptible at normal speed. Color palette: [BRAND COLORS or MOOD PALETTE]. No focal point — designed to sit behind text and UI. Motion speed: 20% of real-time. Depth: multi-layered parallax with foreground elements moving slightly faster than background. Grain: subtle 8mm film grain overlay for texture. Must loop invisibly — no jump cuts.`,
+      ar:"لخلفيات الفيديو المتكررة (Loop) في العروض والمواقع. يُنتج خلفية متحركة سلسة خلف النصوص والواجهات."
+    },
+    {
+      num:24, title:"مشهد إعلاني – Lifestyle Moment",
+      badge:"Lifestyle Ad", badgeColor:"#4ec98a",
+      eng:`Text-to-video prompt for a 6-second lifestyle advertising clip: A [PERSON DESCRIPTION] in a [AUTHENTIC SETTING] naturally reaches for and uses [PRODUCT]. Camera movement: handheld, slightly unstable — feels documentary and real. Lens: 35mm focal length, f/2.0. Lighting: practical sources only (window light, overhead lamp). Color grade: film-inspired, slightly warm, lifted blacks. Action: show the micro-moment of satisfaction — a genuine smile, a sigh of relief, a moment of pleasure. No staged poses. Speed: real-time for 4 seconds then subtle 30% slow-motion on the satisfaction moment.`,
+      ar:"للمقاطع الإعلانية القصيرة التي تُظهر المنتج في سياق حياتي حقيقي ومقنع عاطفيًا."
+    },
+    {
+      num:25, title:"مشهد درامي – Cinematic Opener",
+      badge:"Cinematic Opener", badgeColor:"#4ec98a",
+      eng:`Text-to-video prompt for a dramatic cinematic opening sequence (10 seconds): Begin with extreme wide shot of [EPIC LANDSCAPE]. Camera executes a sweeping crane shot from ground level up to 200 meters altitude, revealing the full scope of the scene. Weather: [STORMY / GOLDEN HOUR / MISTY MORNING]. Time-of-day light: directional, dramatic, casting long shadows. Sound design cue: builds from silence to orchestral swell. Color grade: desaturated, high-contrast, cinematic — reminiscent of [REFERENCE FILM STYLE]. Serves as an emotional scene-setter for [VIDEO TOPIC/THEME].`,
+      ar:"لمقدمات الفيديو السينمائية الدرامية. يُحدد الحركة والإضاءة والمزاج للأدوات النصية لتوليد الفيديو."
+    },
+    {
+      num:26, title:"تأثير نصي – Kinetic Typography",
+      badge:"Kinetic Text", badgeColor:"#4ec98a",
+      eng:`Text-to-video prompt for kinetic typography animation sequence (5 seconds): The words "[YOUR KEY MESSAGE]" appear using a combination of: 1) individual letters dropping from above with bounce physics, 2) words scaling from 0 to 100% with elastic overshoot, 3) color shift from white to [BRAND GOLD/COLOR] as each letter settles. Background: solid dark background with subtle particle field. Timing: staggered — each word appears 0.3 seconds after the previous. Final state: all words settled, static for 1 second before a subtle continuous floating animation begins. Font style: bold, condensed, uppercase sans-serif.`,
+      ar:"لتحريك النصوص الديناميكية (Kinetic Typography). يُحدد الفيزياء والتوقيت والألوان لكل حرف ومقطع."
+    },
+    {
+      num:27, title:"عد تنازلي – Countdown Timer",
+      badge:"Countdown Video", badgeColor:"#4ec98a",
+      eng:`Text-to-video prompt for an animated launch countdown sequence: Numbers count down from [10 / 5 / 3] with each number appearing as a full-screen graphic. Transition between numbers: [GLITCH EFFECT / CINEMATIC CUT / PARTICLE BURST / WIPE]. Visual style: [SPACE LAUNCH / CORPORATE MODERN / RETRO ANALOG / NEON CYBERPUNK]. Each number hold duration: 0.8 seconds. Background: themed environment matching style above. Audio sync cue: each number coincides with a [TICK / BEAT / IMPACT SOUND]. Final frame after "1": [BRAND LOGO / PRODUCT IMAGE / EVENT TITLE] bursts onto screen with particle explosion.`,
+      ar:"لمقاطع العد التنازلي لإطلاق المنتجات والفعاليات. يُحدد الأسلوب البصري والتأثيرات والصوت."
+    },
+    {
+      num:28, title:"مقارنة بصرية – Split Screen",
+      badge:"Split Screen", badgeColor:"#4ec98a",
+      eng:`Text-to-video prompt for a dynamic split-screen comparison video (8 seconds): Left side shows [BEFORE STATE / PROBLEM / COMPETITOR] with visual indicators of: muted colors, slow motion, environmental decay cues. Right side shows [AFTER STATE / SOLUTION / YOUR PRODUCT] with: vibrant colors, normal speed, positive environmental cues. A golden dividing line animates from center outward at the 2-second mark, separating the two realities. At second 6, the right (positive) side expands to fill 70% of the frame. Labels appear: "BEFORE" in red, "AFTER" in gold. Camera: both sides locked off, no movement — contrast tells the story.`,
+      ar:"لمقارنة قبل وبعد. يُستخدم للمنتجات والخدمات التي تُحدث تحولًا واضحًا ومرئيًا في حياة المستخدم."
+    },
+    {
+      num:29, title:"مشهد سرد – Documentary Style",
+      badge:"Documentary", badgeColor:"#4ec98a",
+      eng:`Text-to-video prompt for a documentary-style narrative scene (12 seconds): Subject: [PERSON — founder / customer / craftsperson] in their authentic environment [LOCATION]. Camera style: observational — subject is not aware of camera, engaged in their natural activity. Shot progression: wide establishing (3s) → medium (4s) → intimate close-up on face/hands (5s). Lighting: natural, available light only. Color: desaturated, honest, no beautification filters. Edit rhythm: slow, contemplative cuts synced to breathing. Audio cue: ambient room sound + distant [relevant environmental sound]. Purpose: build emotional connection and authenticity for brand storytelling.`,
+      ar:"للمقاطع التوثيقية التي تبني الثقة والمصداقية. مثالي لقصص المؤسسين والعملاء الحقيقيين."
+    },
+    {
+      num:30, title:"رسوم متحركة – Explainer Animation",
+      badge:"2D Animation", badgeColor:"#4ec98a",
+      eng:`Text-to-video prompt for a 2D explainer animation segment (15 seconds): Style: flat design with subtle drop shadows and micro-animations. Scene: [CONCEPT TO ILLUSTRATE]. Animation technique: SVG-style characters and icons that appear via draw-on effect, slide in from edges, and morph between states. Color palette: [3 BRAND COLORS MAX]. Character design: simple, genderless, diverse, friendly. Motion: easing curves — objects start slow, accelerate, then snap to position with slight overshoot. Visual metaphor: use [RELEVANT ICON — lightbulb / arrow / puzzle pieces] to represent the core idea. Voiceover sync: animation beat matches spoken word emphasis points.`,
+      ar:"لرسوم الشرح المتحركة ثنائية الأبعاد. يُحدد الأسلوب والحركة والشخصيات والتزامن مع الصوت."
+    }
+  ],
+
+  voice: [
+    {
+      num:31, title:"تعليق صوتي – نبرة الثقة",
+      badge:"Corporate Tone", badgeColor:"#e07070",
+      eng:`Generate a voiceover script and delivery brief for a corporate brand video. Voice profile: Male/Female, age 35–45, neutral [AMERICAN / BRITISH / AUSTRALIAN] accent. Tone: calm authority — the voice of someone who has solved this problem many times. Pacing: deliberate, 140 words per minute. Emphasis pattern: stress the key benefit words, not the company name. Breathing: natural pauses after each statistic or key claim (0.5-second pause). Avoid: upward inflection on statements (sounds uncertain), excessive warmth (sounds insincere). The voice should feel like a knowledgeable colleague, not a salesperson. Delivery note: "Speak as if you're telling one person something important."`,
+      ar:"للتعليق الصوتي المؤسسي. يُحدد العمر والجنسية والنبرة والإيقاع لتوجيه المُعلّق الصوتي أو أداة AI Voice."
+    },
+    {
+      num:32, title:"تعليق صوتي – إثارة وإعلان",
+      badge:"Hype Ad Voice", badgeColor:"#e07070",
+      eng:`Voice acting direction for a high-energy product launch advertisement voiceover. Character: Energetic, passionate announcer — equal parts excitement and credibility. Pacing: dynamic — FAST on build-up phrases, SLOW on key offers. Volume dynamics: start at 60% volume, build to 100% at the offer reveal, then drop to 70% for the CTA (intimacy effect). Vocal fry: none. Chest voice: dominant throughout. Specific line delivery: "[PRODUCT NAME]" — say it like it's the answer they've been waiting for. Avoid: shouty, gimmicky, used-car-salesman energy. The enthusiasm must feel earned and genuine. Background music sync: voice should feel like it's riding the music, not fighting it.`,
+      ar:"للإعلانات النشيطة والإطلاقات. يوجه المُعلّق بتفاصيل الديناميكيات الصوتية والإيقاع والشخصية."
+    },
+    {
+      num:33, title:"تعليق وثائقي – نبرة الحكيم",
+      badge:"Documentary Narration", badgeColor:"#e07070",
+      eng:`Narration direction for a documentary-style brand film voiceover. Voice archetype: The Wise Storyteller — gravitas without pomposity, warmth without sentimentality. Age impression: 50s, regardless of actual age. Pacing: unhurried, 120 words per minute. Sentence delivery: complete each sentence fully before the next breath — no rushed connectives. Silence usage: 1-second pauses after profound statements are mandatory. Tonal range: predominantly mid-register, dropping to bass resonance for emotional peaks. Avoid all announcer clichés. The listener should feel they're hearing a story around a campfire, not watching a commercial. Reference voice: Sir David Attenborough's documentary narration style.`,
+      ar:"للأفلام الوثائقية والعلامات التجارية ذات العمق. يستلهم أسلوب أفضل المُعلّقين الوثائقيين في العالم."
+    },
+    {
+      num:34, title:"تعليق صوتي – أسلوب ASMR",
+      badge:"ASMR / Intimate", badgeColor:"#e07070",
+      eng:`ASMR-adjacent intimate voiceover direction for a premium lifestyle or wellness product. Microphone technique: close-mic, breathy, mouth sounds audible and intentional (not edited out). Volume: whisper-to-conversational range, never exceeding 60% of normal speaking volume. Pacing: extremely slow — 90 words per minute, with 2-second pauses between thoughts. Vocal texture: soft consonants, minimal plosives (avoid hard B and P sounds). Emotional register: someone tenderly describing something they deeply love. Perfect for: luxury skincare, sleep products, meditation apps, premium food/beverage. Background: pure silence or very subtle ambient nature sound at -30dB. The listener should feel personally spoken to.`,
+      ar:"للمنتجات الفاخرة والعافية والنوم. يُنتج نبرة صوتية حميمة وهادئة تُحفز المشاعر الإيجابية عند الاستماع."
+    },
+    {
+      num:35, title:"سكريبت صوتي – TikTok Trend",
+      badge:"TikTok Voice", badgeColor:"#e07070",
+      eng:`Write a TikTok-native voiceover script optimized for the platform's current audio trends. Voice style: Gen Z conversational — direct, slightly sarcastic, self-aware, fast. Pacing: 160–180 words per minute (TikTok attention span). Structure: open with the punchline, THEN explain it (inverted pyramid). Include: 1–2 strategic vocal pauses for comedic timing or emphasis. Language: casual, use contemporary slang naturally (not forced). Delivery note: the speaker knows the audience is about to scroll — address that tension directly. Example opener style: "Nobody talks about this, but..." / "The thing about [X] is..." / "Okay so I tested this so you don't have to..."`,
+      ar:"للتعليق الصوتي على تيك توك وريلز. يُطابق الأسلوب الحواري السريع لجيل Z بما يزيد نسبة المشاهدة."
+    },
+    {
+      num:36, title:"نبرة احترافية – B2B Corporate",
+      badge:"B2B Professional", badgeColor:"#e07070",
+      eng:`Voiceover brief for a B2B SaaS or professional services video. Target listener: C-Suite executive or senior decision maker — they're skeptical and time-poor. Voice requirement: projects competence, not charisma. Zero filler words. Every sentence must justify its existence. Pacing: 130 words per minute — brisk but not rushed. Tone: peer-to-peer, not presenter-to-audience. Avoid: corporate jargon ("synergize", "leverage", "disruptive"), vocal uptalk, excessive friendliness. The implicit message behind every line should be: "I respect your time and intelligence." Use data points and specifics — vague statements lose credibility with this audience immediately.`,
+      ar:"للفيديوهات الموجهة لصانعي القرار في الشركات. يتجنب المصطلحات المبتذلة ويبني مصداقية فورية."
+    },
+    {
+      num:37, title:"تعليق رياضي – طاقة عالية",
+      badge:"Sports / High Energy", badgeColor:"#e07070",
+      eng:`High-intensity sports and fitness voiceover direction for a motivational brand or event video. Energy profile: starts at 70% intensity, builds continuously, peaks at 95% on the final line — never at 100% (keeps room for emotion). Voice type: athletic, grounded, primal — not announcer-style. Vocal rhythm: short punchy sentences under 8 words each, military cadence. Dynamic range: whispered challenge → full projection revelation. Breathing: audible, powerful exhales between key lines for dramatic effect. Word choice: second-person imperative ("You trained for this." / "This is your moment."). Music sync: voiceover rides the 2-second anticipation gap before a musical drop.`,
+      ar:"للفيديوهات الرياضية والتحفيزية. يُنتج توجيهات صوتية تبني الشعور بالقوة والإلهام المتصاعد."
+    },
+    {
+      num:38, title:"شخصية افتراضية – AI Voice Character",
+      badge:"AI Voice Persona", badgeColor:"#e07070",
+      eng:`Design a consistent AI voice persona for a brand's ongoing video content. Define the following parameters:
+- Name & Character archetype: [e.g., "Sage" — the knowledgeable guide]
+- Age impression: sounds like [35 / 45 / 55]
+- Primary emotional register: [warm / authoritative / curious / playful]
+- Accent: [specific neutral accent]
+- Signature verbal habits: [specific phrases, sentence starters, closing patterns]
+- What they NEVER say: [list of off-brand phrases]
+- Speed variation: [when to slow down, when to accelerate]
+- Brand values this voice embodies: [3 values]
+Consistency rule: every piece of content using this voice should feel like the same person, regardless of topic.`,
+      ar:"لبناء شخصية صوتية ثابتة لعلامتك التجارية. يُنتج توصيفًا كاملًا لاستخدامه مع أدوات AI Voice بشكل متسق."
+    },
+    {
+      num:39, title:"قصة قبل النوم – Meditative Narration",
+      badge:"Wellness Narration", badgeColor:"#e07070",
+      eng:`Meditative audio script and delivery brief for a sleep / wellness app promotional video. Voice quality: warm, gender-neutral if possible, age ambiguous. Pacing: 85 words per minute — significantly slower than conversational speech. Sentence construction: long, flowing sentences that mirror natural breathing patterns. Vowel sounds: extended, resonant — let them land before moving on. Avoid: sharp consonants, upbeat inflections, urgency of any kind. Visual sync: voice delivery should feel like slow zooming photography — gradual, inevitable, peaceful. The goal: the viewer's nervous system should downregulate (heart rate decreases) within the first 30 seconds of hearing this voice.`,
+      ar:"لتطبيقات العافية والنوم والتأمل. يُحدد علم الأعصاب الصوتي الذي يُهدئ المستمع بشكل مقصود."
+    },
+    {
+      num:40, title:"مقدمة بودكاست – Intro Hook Voice",
+      badge:"Podcast Intro Voice", badgeColor:"#e07070",
+      eng:`Voice direction for a podcast/show intro that runs 15–20 seconds. This is the audio equivalent of a show title card. Requirements:
+- Energy: 20% higher than the normal episode tone — it's the overture.
+- The show name "[PODCAST NAME]" must be delivered as the emotional peak of the intro.
+- Pacing: builds from measured to punchy, landing hard on the show name.
+- Sonic branding: after the voice, leave 2 seconds of silence for music logo/sting.
+- Repetition value: this will be heard hundreds of times by loyal listeners — it must reward familiarity, not grate on repeat listens.
+- Production note: add subtle room reverb to give the voice a "bigger than life" quality — it belongs in a stadium, not a living room.`,
+      ar:"لمقدمات البودكاست والبرامج. يبني التعرف الصوتي (Sonic Branding) ويجعل المقدمة ممتعة عند التكرار."
+    }
+  ],
+
+  creative: [
+    {
+      num:41, title:"فكرة مسلسل يوتيوب – Series Concept",
+      badge:"Series Concept", badgeColor:"#d4a017",
+      eng:`Generate a complete YouTube series concept for a channel focused on [NICHE/INDUSTRY]. Deliverables:
+1. Series name + tagline (memorable, searchable)
+2. Core format (interview / experiment / challenge / documentary / debate)
+3. Episode structure template (5-part arc applicable to every episode)
+4. Recurring segments within each episode (branded micro-segments)
+5. Season arc: how episodes connect to build a larger narrative
+6. Audience persona: who watches this and WHY do they come back?
+7. Competitive differentiation: what does this series offer that doesn't exist yet?
+8. Viral mechanic: what element of this format naturally drives sharing?
+9. Monetization angle: brand partnership format that fits naturally
+10. First 5 episode titles as a test of the concept's versatility`,
+      ar:"لإطلاق مسلسل يوتيوب كامل. يُنتج استراتيجية محتوى شاملة بـ 10 عناصر جاهزة للتنفيذ الفوري."
+    },
+    {
+      num:42, title:"حملة إعلانية – 360° Campaign",
+      badge:"Ad Campaign", badgeColor:"#d4a017",
+      eng:`Develop a 360-degree creative advertising campaign concept for [BRAND/PRODUCT] targeting [DEMOGRAPHIC]. Campaign architecture:
+- Campaign Theme: One central human truth that connects all executions.
+- Hero Film (60s): Core narrative for YouTube/TV — story, not product demo.
+- Social Cutdowns: 3 × 15s versions, each emphasizing a different emotional benefit.
+- Activation Moment: One real-world / interactive element that earns press coverage.
+- User-Generated Content Brief: A challenge that invites audience participation.
+- Influencer Integration: How to brief creators while maintaining campaign coherence.
+- Launch Sequence: Week 1 teaser → Week 2 reveal → Week 3 amplification.
+Unifying creative idea in one sentence: "_________________"`,
+      ar:"للحملات الإعلانية المتكاملة عبر جميع المنصات. يُنتج استراتيجية إبداعية كاملة من فيلم البطولة للمحتوى التفاعلي."
+    },
+    {
+      num:43, title:"فيديو فيرال – Viral Mechanic",
+      badge:"Viral Strategy", badgeColor:"#d4a017",
+      eng:`Design a viral video concept for [BRAND/CREATOR] that spreads organically without paid media. The concept must include a built-in sharing trigger. Apply the STEPPS viral framework:
+- Social Currency: makes the sharer look [smart / cool / compassionate / funny]
+- Triggers: associated with a daily habit or frequent environmental cue
+- Emotion: the dominant emotion is [AWE / ANGER / JOY / ANXIETY] — pick one
+- Public: visible signal that others are watching/sharing
+- Practical Value: genuinely useful or entertaining information
+- Story: a narrative people retell, not just a video they forward
+Output: a 3-sentence concept pitch + why each STEPPS element is satisfied + estimated emotional response.`,
+      ar:"لإنشاء محتوى فيرال بتصميم مقصود. يطبق إطار STEPPS العلمي لفهم انتشار المحتوى لبناء الفكرة."
+    },
+    {
+      num:44, title:"فكرة تفاعلية – Interactive Content",
+      badge:"Interactive Idea", badgeColor:"#d4a017",
+      eng:`Create an interactive video content concept for [PLATFORM — YouTube / Instagram / TikTok] for a [BRAND/CHANNEL] in the [NICHE] space. The format must require active audience participation to fully experience. Ideas framework:
+- Choose-Your-Own-Adventure structure (branching narrative)
+- Real-time poll-driven content (community shapes the outcome live)
+- Challenge/response mechanic (viewers submit, creator responds)
+- Mystery/ARG (alternate reality game) with clues across episodes
+- Live experiment where audience votes determine variables
+Output: Full concept brief including: premise, participation mechanic, what keeps people coming back, how it builds community over time, and the first episode's execution plan.`,
+      ar:"للمحتوى التفاعلي الذي يُحوّل المشاهدين إلى مشاركين نشطين. يبني مجتمعًا متفاعلًا حول المحتوى."
+    },
+    {
+      num:45, title:"تحدي محتوى – Content Challenge",
+      badge:"Viral Challenge", badgeColor:"#d4a017",
+      eng:`Design a branded content challenge for [BRAND] that encourages user-generated video content. The challenge must be:
+- Simple enough to attempt in under 2 minutes
+- Visually compelling when done correctly
+- Subtly connected to the brand's core value (not logo-waving)
+- Scalable: works for beginners AND experts (skill range creates content diversity)
+- Repeatable: participants want to improve and try again
+Output:
+1. Challenge name (2–4 words, verb-based, memorable)
+2. Exactly what to film (30-word brief)
+3. The success/fail visual marker that drives engagement
+4. Hashtag strategy
+5. How the brand participates without looking corporate
+6. Seed influencer brief for the first wave of content`,
+      ar:"لحملات UGC والتحديات الفيرالة. يُنتج تصميمًا كاملًا للتحدي مع استراتيجية الانتشار الأولى."
+    },
+    {
+      num:46, title:"سلسلة وثائقية – Mini-Doc Series",
+      badge:"Mini-Doc Series", badgeColor:"#d4a017",
+      eng:`Develop a branded mini-documentary series concept (5 episodes × 8 minutes) for [BRAND] that tells authentic human stories connected to [BRAND'S MISSION/VALUES]. Series bible:
+- Overarching thesis statement (the big idea this series argues)
+- Character selection criteria: what kind of real people to profile
+- Narrative structure per episode: 5-act micro-doc format
+- Visual language: cinematography style, color philosophy, music palette
+- Tension source: every doc needs conflict — what's the universal tension here?
+- Brand integration: how does the brand appear without disrupting authenticity?
+- Distribution strategy: which episode drops first and why
+- Community impact angle: what real-world outcome does this series create?`,
+      ar:"للعلامات التجارية التي تريد بناء مكانة ثقافية. يُنتج كتاب المسلسل الوثائقي بالكامل."
+    },
+    {
+      num:47, title:"محتوى خلف الكواليس – BTS Strategy",
+      badge:"BTS Content", badgeColor:"#d4a017",
+      eng:`Create a behind-the-scenes content strategy for [BRAND/CREATOR] that builds radical transparency and deep audience trust. Strategic framework:
+- What to show: 5 specific types of authentic behind-the-scenes moments
+- What to protect: boundaries that preserve the business without feeling secretive
+- Format mix: ratio of raw/unpolished content vs. curated BTS
+- Character development: which team members to feature and why (audience surrogate principle)
+- Narrative arc across weeks: how BTS episodes connect to build anticipation for hero content
+- Failure content: how to document and share setbacks authentically (trust multiplier)
+- The vulnerability calculus: how much to share without losing credibility
+Output: 30-day BTS content calendar with specific episode concepts.`,
+      ar:"لاستراتيجية محتوى خلف الكواليس. يبني الثقة والمجتمع من خلال الشفافية الاستراتيجية المحسوبة."
+    },
+    {
+      num:48, title:"فيديو تعليمي – Micro-Learning",
+      badge:"Micro-Learning", badgeColor:"#d4a017",
+      eng:`Design a micro-learning video series for [SKILL/TOPIC] optimized for maximum knowledge retention in minimum time. Cognitive design principles applied:
+- Spaced repetition: how concepts from earlier videos are reinforced in later ones
+- Desirable difficulty: each video ends with a challenge that requires applying the lesson
+- Storytelling anchor: every abstract concept attached to a memorable story/character
+- Episode length: 3–5 minutes maximum (cognitive load optimization)
+- Progress architecture: viewer's skill journey across 10 episodes
+- Assessment mechanic: how to test understanding without quizzes feeling like tests
+- Emotional engagement: what makes a learner WANT to watch the next episode immediately
+Output: 10-episode series curriculum with learning objectives and content hooks for each.`,
+      ar:"لمحتوى التعليم الرقمي. يُطبق علم الأعصاب التعليمي لبناء سلسلة تعليمية تجعل المشاهد يُكمل حتى النهاية."
+    },
+    {
+      num:49, title:"حدث مباشر – Live Event Strategy",
+      badge:"Live Strategy", badgeColor:"#d4a017",
+      eng:`Develop a live streaming event strategy for [BRAND/CREATOR] that creates FOMO and drives massive concurrent viewership. Event architecture:
+- Pre-event hype sequence: 3-week countdown content strategy
+- Live format design: moment-by-moment run-of-show for 60-minute stream
+- Exclusivity mechanics: what can ONLY be experienced live (not on replay)
+- Audience participation layers: polls, Q&A, challenges, real-time decisions
+- Viral clip engineering: 3 planned moments designed to be clipped and shared
+- Technical quality brief: minimum requirements for professional broadcast feel
+- Community capture: how to convert live viewers into subscribers/customers
+- Post-event content: how to repurpose the live event across 5 formats
+Output: Complete event playbook with timeline and contingency plans.`,
+      ar:"لاستراتيجية البث المباشر. يُنتج خطة حدث كاملة تُحقق أقصى مشاركة قبل وأثناء وبعد البث."
+    },
+    {
+      num:50, title:"هوية قناة – Channel Identity",
+      badge:"Channel Identity", badgeColor:"#d4a017",
+      eng:`Create a comprehensive channel identity document for a new [NICHE] YouTube/social media channel called "[CHANNEL NAME]". Full identity brief:
+1. Mission statement (why this channel exists beyond views/money)
+2. Audience identity: the specific person this channel is made for (one person, named, described in detail)
+3. Content pillars: 4 thematic categories that never run out of ideas
+4. Unique creative voice: 5 adjectives + 5 words it NEVER uses
+5. Visual identity brief: colors, typography mood, thumbnail style guide
+6. Competitive positioning: the exact gap in the market this fills
+7. Growth philosophy: organic-first strategy for the first 90 days
+8. Signature format: the one type of video this channel is known for
+9. Monetization roadmap: how the channel builds to sustainable revenue
+10. North Star metric: the one number that proves the channel is succeeding`,
+      ar:"لإطلاق قناة جديدة من الصفر. يُنتج وثيقة هوية كاملة تُغطي كل جانب من جوانب بناء القناة."
+    }
+  ]
+};
+
+// ─── RENDER CARDS ───────────────────────────────────────────────
+function renderCard(p, cat) {
+  return `
+  <div class="prompt-card" data-cat="${cat}" data-title="${p.title.toLowerCase()} ${p.eng.toLowerCase().substring(0,100)}">
+    <div class="card-top">
+      <div class="prompt-num">#${String(p.num).padStart(2,'0')}</div>
+      <div class="card-body">
+        <span class="tool-badge" style="color:${p.badgeColor};border-color:${p.badgeColor}40;background:${p.badgeColor}12">${p.badge}</span>
+        <div class="prompt-title">${p.title}</div>
+        <div class="eng-box">
+          <button class="copy-btn" onclick="copyPrompt(this)">نسخ</button>
+          ${p.eng.replace(/\n/g,'<br>')}
+        </div>
+        <div class="ar-box">${p.ar}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+Object.entries(DATA).forEach(([cat, prompts]) => {
+  document.getElementById(`${cat}-cards`).innerHTML = prompts.map(p => renderCard(p, cat)).join('');
+});
+
+// ─── COPY BUTTON ─────────────────────────────────────────────────
+function copyPrompt(btn) {
+  const box = btn.parentElement;
+  const text = box.innerText.replace(/^نسخ\n?/, '').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ تم النسخ';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'نسخ'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ─── TABS ─────────────────────────────────────────────────────────
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const cat = tab.dataset.cat;
+    document.querySelectorAll('.cat-section').forEach(sec => {
+      if (cat === 'all' || sec.dataset.section === cat) {
+        sec.style.display = '';
+      } else {
+        sec.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ─── SEARCH ──────────────────────────────────────────────────────
+document.getElementById('searchBox').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.tab[data-cat="all"]').classList.add('active');
+  document.querySelectorAll('.cat-section').forEach(sec => sec.style.display = '');
+
+  document.querySelectorAll('.prompt-card').forEach(card => {
+    const match = !q || card.dataset.title.includes(q) || card.innerText.toLowerCase().includes(q);
+    card.style.display = match ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>
